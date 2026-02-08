@@ -1,0 +1,124 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Custom Styles */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Heritage Textures and Effects */
+.wood-grain {
+  background-image: 
+    linear-gradient(90deg, rgba(109, 76, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(109, 76, 65, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.parchment-texture {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(244, 232, 208, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(244, 232, 208, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+}
+
+.vintage-card {
+  background: var(--aged-paper);
+  border: 1px solid rgba(62, 39, 35, 0.1);
+  box-shadow: 
+    0 2px 4px rgba(62, 39, 35, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.vintage-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.05) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(212, 175, 55, 0.03) 50%, transparent 52%);
+  pointer-events: none;
+}
+
+.warm-glow {
+  box-shadow: 
+    0 0 20px rgba(255, 179, 0, 0.15),
+    0 0 40px rgba(255, 179, 0, 0.08);
+}
+
+.candlelight {
+  background: radial-gradient(ellipse at center, rgba(255, 193, 7, 0.1) 0%, transparent 70%);
+}
+
+/* Heritage Button Styles */
+.btn-heritage {
+  background: linear-gradient(135deg, var(--polished-wood) 0%, var(--deep-walnut) 100%);
+  color: var(--warm-white);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 
+    0 2px 4px rgba(62, 39, 35, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-heritage:hover {
+  background: linear-gradient(135deg, var(--vintage-gold) 0%, var(--polished-wood) 100%);
+  box-shadow: 
+    0 4px 8px rgba(62, 39, 35, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Micro-interactions */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  from { 
+    box-shadow: 0 0 10px rgba(255, 179, 0, 0.2);
+  }
+  to { 
+    box-shadow: 0 0 20px rgba(255, 179, 0, 0.4);
+  }
+}
